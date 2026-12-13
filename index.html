@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Lịch Sử Đảng — 360 Câu Trắc Nghiệm &amp; Mẹo Ghi Nhớ</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <div class="brand" id="nav-home-btn" role="button" tabindex="0">
+        <div class="brand-badge">LSĐ</div>
+        <div>
+          <div class="brand-title">Ôn Thi Lịch Sử Đảng</div>
+          <div class="brand-sub">360 câu trắc nghiệm &amp; mẹo nhớ nhanh</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Điều hướng chính">
+        <button class="nav-tab active" data-view="home">Tổng quan</button>
+        <button class="nav-tab" data-view="flashcard">Flashcard</button>
+        <button class="nav-tab" data-view="bank">Tra cứu (360)</button>
+        <button class="nav-tab" data-view="guide">Mẹo nhớ cốt lõi</button>
+      </nav>
+
+      <div class="topbar-stats">
+        <span class="pill pill-success" title="Số câu đã làm đúng">
+          Đã thuộc: <strong id="top-mastered">0</strong>/360
+        </span>
+        <span class="pill pill-danger" title="Số câu cần ôn lại">
+          Hay sai: <strong id="top-mistakes">0</strong>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- VIEW: HOME / DASHBOARD -->
+      <section id="view-home" class="view active">
+        <div class="hero-card">
+          <div class="hero-text">
+            <h1>Chinh phục 360 câu Lịch sử Đảng Cộng sản Việt Nam</h1>
+            <p>
+              Học theo từng chương, luyện đề thi thử 40 câu có bấm giờ, tự động gom câu hay sai và học bằng
+              <strong>Từ khóa &amp; Mẹo nhớ</strong> bám sát 6 bài giảng.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="btn-start-exam">Thi thử 40 câu (30 phút)</button>
+              <button class="btn btn-secondary" id="btn-start-mistakes">Ôn lại câu hay sai (<span id="mistake-count-btn">0</span>)</button>
+              <button class="btn btn-outline" id="btn-start-all">Làm toàn bộ 360 câu</button>
+            </div>
+          </div>
+          <div class="hero-progress">
+            <div class="progress-ring-wrap">
+              <div class="progress-percent" id="overall-percent">0%</div>
+              <div class="progress-label">Hoàn thành</div>
+            </div>
+            <div class="mini-stats">
+              <div><span>Đã làm đúng:</span> <strong id="stat-mastered">0/360</strong></div>
+              <div><span>Cần ôn lại:</span> <strong id="stat-mistakes">0</strong></div>
+              <div><span>Đánh dấu sao:</span> <strong id="stat-starred">0</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2>Ôn tập theo từng chương (4 chương)</h2>
+          <div class="quiz-options-inline">
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-shuffle" checked />
+              Trộn thứ tự câu hỏi
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-unmastered-only" />
+              Chỉ làm câu chưa thuộc
+            </label>
+          </div>
+        </div>
+
+        <div class="chapter-grid" id="chapter-grid"></div>
+
+        <div class="section-header" style="margin-top: 28px;">
+          <h2>Công cụ lọc nhanh</h2>
+        </div>
+        <div class="quick-modes">
+          <button class="quick-card" id="btn-start-starred">
+            <div class="quick-icon">★</div>
+            <div>
+              <div class="quick-title">Câu đánh dấu sao (<span id="starred-count-btn">0</span>)</div>
+              <div class="quick-desc">Ôn tập riêng những câu bạn tự gắn sao khi làm bài</div>
+            </div>
+          </button>
+          <button class="quick-card" id="btn-open-guide">
+            <div class="quick-icon">💡</div>
+            <div>
+              <div class="quick-title">Bảng tổng hợp mốc &amp; Đại hội</div>
+              <div class="quick-desc">Tóm tắt 13 kỳ Đại hội, văn kiện 1930–1945 &amp; 4 chiến lược Mỹ</div>
+            </div>
+          </button>
+          <button class="quick-card" id="btn-reset-progress">
+            <div class="quick-icon">↺</div>
+            <div>
+              <div class="quick-title">Đặt lại tiến độ học</div>
+              <div class="quick-desc">Xóa dữ liệu đã lưu trên trình duyệt để ôn lại từ đầu</div>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- VIEW: QUIZ -->
+      <section id="view-quiz" class="view">
+        <div class="quiz-header-bar">
+          <button class="btn btn-ghost" id="btn-quiz-exit">&larr; Thoát</button>
+          <div class="quiz-meta">
+            <span class="badge" id="quiz-mode-badge">Ôn tập</span>
+            <span class="quiz-counter" id="quiz-counter">Câu 1 / 40</span>
+          </div>
+          <div class="quiz-controls-right">
+            <span class="timer-badge hidden" id="quiz-timer">30:00</span>
+            <button class="btn btn-sm btn-outline" id="btn-toggle-nav">Bảng câu hỏi</button>
+            <button class="btn btn-sm btn-primary hidden" id="btn-submit-exam">Nộp bài</button>
+          </div>
+        </div>
+
+        <div class="quiz-progress-track">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+
+        <div class="quiz-layout">
+          <div class="quiz-card">
+            <div class="question-top">
+              <span class="chapter-tag" id="q-chapter-tag">Chương 1</span>
+              <span class="q-id-tag" id="q-id-tag">Câu #1</span>
+              <button class="star-btn" id="btn-star-q" title="Đánh dấu sao (phím S)">&#9734;</button>
+            </div>
+
+            <h2 class="question-text" id="question-text">Nội dung câu hỏi...</h2>
+
+            <div class="options-list" id="options-list"></div>
+
+            <!-- Memory Tip Box -->
+            <div class="tip-box hidden" id="tip-box">
+              <div class="tip-title">💡 Mẹo nhớ nhanh</div>
+              <div class="tip-content" id="tip-content"></div>
+            </div>
+
+            <div class="quiz-footer">
+              <div class="keyboard-hint">Phím tắt: <code>1-4</code> hoặc <code>A-D</code> chọn · <code>Enter</code> câu tiếp · <code>S</code> gắn sao</div>
+              <div class="quiz-nav-btns">
+                <button class="btn btn-outline" id="btn-prev-q">&larr; Câu trước</button>
+                <button class="btn btn-primary" id="btn-next-q">Câu tiếp &rarr;</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="question-drawer hidden" id="question-drawer">
+            <div class="drawer-title">Danh sách câu hỏi</div>
+            <div class="drawer-grid" id="drawer-grid"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW: EXAM RESULT -->
+      <section id="view-result" class="view">
+        <div class="result-card">
+          <div class="result-header">
+            <div class="result-score-circle">
+              <div class="result-score-num" id="res-score">0/40</div>
+              <div class="result-score-pct" id="res-pct">0%</div>
+            </div>
+            <div>
+              <h2 id="res-title">Kết quả bài làm</h2>
+              <p id="res-subtitle">Bạn đã hoàn thành bài kiểm tra.</p>
+              <div class="hero-actions" style="margin-top: 12px;">
+                <button class="btn btn-primary" id="btn-retry-wrong">Làm lại các câu sai</button>
+                <button class="btn btn-outline" id="btn-result-home">Về trang chủ</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-header" style="margin-top: 24px;">
+            <h3>Chi tiết các câu đã làm</h3>
+            <label class="checkbox-label">
+              <input type="checkbox" id="opt-show-wrong-only" checked />
+              Chỉ hiện câu làm sai / bỏ trống
+            </label>
+          </div>
+          <div class="result-review-list" id="result-review-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW: FLASHCARD -->
+      <section id="view-flashcard" class="view">
+        <div class="flashcard-toolbar">
+          <div class="filter-group">
+            <label for="fc-chapter-select">Chuyên đề:</label>
+            <select id="fc-chapter-select">
+              <option value="all">Tất cả 360 câu</option>
+              <option value="mistakes">Chỉ câu hay sai</option>
+              <option value="starred">Chỉ câu gắn sao</option>
+            </select>
+          </div>
+          <div class="flashcard-counter" id="fc-counter">Thẻ 1 / 360</div>
+          <button class="btn btn-sm btn-outline" id="btn-fc-shuffle">Trộn thẻ</button>
+        </div>
+
+        <div class="flashcard-stage">
+          <div class="flashcard" id="flashcard-el" tabindex="0" role="button" aria-label="Lật thẻ">
+            <div class="flashcard-face flashcard-front">
+              <div class="fc-badge" id="fc-badge-front">Nhập môn · Câu #1</div>
+              <div class="fc-question" id="fc-question">...</div>
+              <div class="fc-hint">Nhấn vào thẻ hoặc phím Space để xem đáp án &amp; mẹo nhớ</div>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <div class="fc-badge" id="fc-badge-back">Đáp án đúng</div>
+              <div class="fc-answer" id="fc-answer">...</div>
+              <div class="fc-tip" id="fc-tip">...</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flashcard-actions">
+          <button class="btn btn-outline" id="btn-fc-prev">&larr; Thẻ trước</button>
+          <button class="btn btn-danger-soft" id="btn-fc-hard">Chưa nhớ (Ôn lại)</button>
+          <button class="btn btn-success-soft" id="btn-fc-know">Đã nhớ &check;</button>
+          <button class="btn btn-primary" id="btn-fc-next">Thẻ tiếp &rarr;</button>
+        </div>
+      </section>
+
+      <!-- VIEW: QUESTION BANK / SEARCH -->
+      <section id="view-bank" class="view">
+        <div class="bank-toolbar">
+          <input type="search" id="bank-search" class="search-input" placeholder="Tìm theo từ khóa (vd: Điện Biên Phủ, Đại hội VI, 1930, Việt Minh...)" />
+          <select id="bank-chapter-filter">
+            <option value="all">Tất cả các chương</option>
+          </select>
+          <select id="bank-status-filter">
+            <option value="all">Mọi trạng thái</option>
+            <option value="unseen">Chưa làm</option>
+            <option value="mistake">Hay sai</option>
+            <option value="mastered">Đã thuộc</option>
+            <option value="starred">Gắn sao</option>
+          </select>
+          <label class="checkbox-label">
+            <input type="checkbox" id="bank-show-tips" checked />
+            Hiện đáp án &amp; mẹo
+          </label>
+        </div>
+        <div class="bank-count" id="bank-count">Hiển thị 360 câu hỏi</div>
+        <div class="bank-list" id="bank-list"></div>
+      </section>
+
+      <!-- VIEW: MEMORY GUIDE -->
+      <section id="view-guide" class="view">
+        <div class="guide-container">
+          <h2>Cẩm nang ghi nhớ nhanh 360 câu Lịch sử Đảng</h2>
+          <p class="guide-intro">
+            Đề thi trắc nghiệm Lịch sử Đảng thường kiểm tra chính xác <strong>mốc thời gian</strong>,
+            <strong>tên gọi văn kiện/hội nghị</strong>, <strong>Đại hội Đảng</strong> và <strong>chiến lược chiến tranh</strong>.
+            Dưới đây là bảng tóm tắt cốt lõi theo 6 bài giảng để bạn đối chiếu nhanh.
+          </p>
+
+          <div class="guide-grid">
+            <div class="guide-card">
+              <h3>1. Tên gọi của Đảng &amp; Các kỳ Đại hội trọng tâm</h3>
+              <ul>
+                <li><strong>Tên gọi Đảng</strong>: Đảng Cộng sản Việt Nam (2/1930) &rarr; Đảng Cộng sản Đông Dương (10/1930) &rarr; Đảng Lao động Việt Nam (ĐH II - 2/1951) &rarr; Đảng Cộng sản Việt Nam (ĐH IV - 12/1976).</li>
+                <li><strong>ĐH I (3/1935 - Ma Cao)</strong>: Lê Hồng Phong làm Tổng Bí thư, khôi phục hệ thống tổ chức Đảng.</li>
+                <li><strong>ĐH II (2/1951 - Tuyên Quang)</strong>: Ra hoạt động công khai, tách riêng 3 nước Đông Dương, thông qua Chính cương Đảng Lao động VN.</li>
+                <li><strong>ĐH III (9/1960 - Hà Nội)</strong>: Hai chiến lược cách mạng ở hai miền; miền Bắc xây dựng CNXH giữ vai trò <em>quyết định nhất</em>, miền Nam chống Mỹ giữ vai trò <em>quyết định trực tiếp</em>.</li>
+                <li><strong>ĐH IV (12/1976)</strong>: Đổi tên Đảng, cả nước đi lên CNXH. <strong>ĐH V (3/1982)</strong>: Hai nhiệm vụ chiến lược (xây dựng &amp; bảo vệ Tổ quốc), coi nông nghiệp là mặt trận hàng đầu.</li>
+                <li><strong>ĐH VI (12/1986)</strong>: Khởi xướng đường lối <strong>Đổi mới toàn diện</strong> (Nguyễn Văn Linh). <strong>ĐH VII (6/1991)</strong>: Thông qua Cương lĩnh 1991.</li>
+                <li><strong>ĐH VIII (1996)</strong>: Đẩy mạnh CNH-HĐH. <strong>ĐH XI (2011)</strong>: Thông qua Cương lĩnh bổ sung, phát triển 2011.</li>
+              </ul>
+            </div>
+
+            <div class="guide-card">
+              <h3>2. Mốc văn kiện &amp; Hội nghị then chốt (1930–1945)</h3>
+              <ul>
+                <li><strong>Cương lĩnh đầu tiên (2/1930)</strong>: Nguyễn Ái Quốc soạn thảo; đặt nhiệm vụ <em>giải phóng dân tộc lên hàng đầu</em>; lực lượng gồm công-nông-tiểu tư sản-trí thức và trung/tiểu địa chủ, tư sản dân tộc.</li>
+                <li><strong>Luận cương chính trị (10/1930)</strong>: Trần Phú soạn thảo; nặng về đấu tranh giai cấp &amp; cách mạng ruộng đất, chỉ coi công-nông là động lực.</li>
+                <li><strong>Chuyển hướng chiến lược 1939–1941</strong>: HNTW 6 (11/1939 - Bà Điểm), HNTW 7 (11/1940 - Đình Bảng), <strong>HNTW 8 (5/1941 - Pác Bó)</strong> do Nguyễn Ái Quốc chủ trì: đặt giải phóng dân tộc lên tối cao, lập Mặt trận Việt Minh.</li>
+                <li><strong>Chỉ thị &ldquo;Nhật - Pháp bắn nhau và hành động của chúng ta&rdquo; (12/3/1945)</strong>: Phát động cao trào kháng Nhật cứu nước.</li>
+                <li><strong>Tổng khởi nghĩa tháng 8/1945</strong>: Hội nghị toàn quốc của Đảng (Tân Trào, 14–15/8) + Quốc dân Đại hội (16/8); Hà Nội (19/8), Huế (23/8), Sài Gòn (25/8).</li>
+              </ul>
+            </div>
+
+            <div class="guide-card">
+              <h3>3. Hai cuộc kháng chiến (1945–1975)</h3>
+              <ul>
+                <li><strong>1945–1946</strong>: Chỉ thị &ldquo;Kháng chiến kiến quốc&rdquo; (25/11/1945); Hiệp định Sơ bộ (6/3/1946) và Tạm ước (14/9/1946) để hòa với Pháp đuổi Tưởng; Toàn quốc kháng chiến (19/12/1946).</li>
+                <li><strong>1946–1954</strong>: Việt Bắc Thu-Đông (1947) &rarr; Biên giới Thu-Đông (1950) &rarr; Đông-Xuân 1953–1954 đỉnh cao <strong>Điện Biên Phủ (7/5/1954)</strong> &rarr; Hiệp định Giơ-ne-vơ (21/7/1954).</li>
+                <li><strong>4 chiến lược của Mỹ ở miền Nam</strong>: Chiến tranh đơn phương (1954–1960, bị bẻ gãy bởi <em>Đồng Khởi 1959–1960</em>) &rarr; Chiến tranh đặc biệt (1961–1965, Ấp Bắc, Bình Giã) &rarr; Chiến tranh cục bộ (1965–1968, Vạn Tường, Tết Mậu Thân) &rarr; Việt Nam hóa chiến tranh (1969–1975, Điện Biên Phủ trên không 12/1972 &rarr; Hiệp định Pa-ri 27/1/1973 &rarr; Đại thắng mùa Xuân 30/4/1975).</li>
+              </ul>
+            </div>
+
+            <div class="guide-card">
+              <h3>4. Thời kỳ Đổi mới (1986–nay) &amp; Đối ngoại</h3>
+              <ul>
+                <li><strong>3 chương trình kinh tế lớn (ĐH VI - 1986)</strong>: Lương thực - thực phẩm, Hàng tiêu dùng, Hàng xuất khẩu.</li>
+                <li><strong>Khoán trong nông nghiệp</strong>: Chỉ thị 100 (1981 - Khoán 100) &rarr; Nghị quyết 10 (1988 - Khoán 10).</li>
+                <li><strong>4 nguy cơ (Hội nghị giữa nhiệm kỳ khóa VII - 1994)</strong>: Tụt hậu xa hơn về kinh tế, Chệch hướng XHCN, Tham nhũng &amp; tệ nạn xã hội, Diễn biến hòa bình.</li>
+                <li><strong>Các mốc 1995 &amp; hội nhập</strong>: Gia nhập ASEAN (28/7/1995), bình thường hóa quan hệ Việt - Mỹ (7/1995), gia nhập WTO (11/2006 - chính thức 1/2007).</li>
+                <li><strong>Phương châm đối ngoại</strong>: ĐH VII (<em>muốn là bạn</em>) &rarr; ĐH IX (<em>sẵn sàng là bạn, là đối tác tin cậy</em>) &rarr; ĐH XI (<em>là bạn, đối tác tin cậy và thành viên có trách nhiệm</em>).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
